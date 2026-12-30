@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StaffHub — HR | WorkHub</title>
+<meta name="description" content="StaffHub handles the daily HR work that eats up a manager's morning: who is in, who is on leave, whose payslip needs to go out. Browser-based, no app to install, works on every device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+:root{
+  --ac:#a3266b;--ac-d:#7d1d53;--ac-l:#fce8f1;--ac-m:#f0a8cc;
+  --ac-rgb:163,38,107;
+  --ink:#0f1117;--soft:#5a6478;--muted:#8a94a6;--line:#e2e6ef;--wash:#f5f7fb;
+  --rad:10px;--radlg:14px;
+  --w:max(20px,calc((100vw - 1120px)/2));
+  --band:clamp(52px,6vw,88px);
+  font-family:'Inter',system-ui,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
+h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.022em}
+h1{font-size:clamp(34px,4.5vw,54px)}
+h2{font-size:clamp(26px,3vw,38px)}
+h3{font-size:17px;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.w{padding-left:var(--w);padding-right:var(--w)}
+.band{padding-top:var(--band);padding-bottom:var(--band)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:0;height:66px;padding:0 var(--w)}
+.logo-wh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--soft);flex-shrink:0}
+.logo-wh b{font-weight:700;color:var(--ink)}
+.logo-wh svg{width:26px;height:26px;flex:none}
+.sep{width:1px;height:22px;background:var(--line);margin:0 14px;flex:none}
+.app-nm{font-weight:700;font-size:15px;color:var(--ac)}
+nav .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+nav .nav-links a{height:38px;display:flex;align-items:center;padding:0 13px;font-size:14px;font-weight:500;color:var(--soft);border-radius:7px;transition:color .15s,background .15s}
+nav .nav-links a:hover{color:var(--ink);background:var(--wash)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 22px;border-radius:var(--rad);font-weight:600;font-size:14px;cursor:pointer;transition:all .18s;border:none;text-decoration:none}
+.btn-p{background:var(--ac);color:#fff}.btn-p:hover{background:var(--ac-d);transform:translateY(-1px)}
+.btn-o{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}.btn-o:hover{background:var(--ac-l)}
+.btn-sm{height:38px;padding:0 18px;font-size:13px}
+nav .btn{margin-left:10px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:clamp(60px,8vw,100px) var(--w) clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 85% 50%,rgba(var(--ac-rgb),.07) 0%,transparent 70%)}
+.hero::after{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle at center,rgba(var(--ac-rgb),.06) 0%,transparent 65%);pointer-events:none}
+.hero-label{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+.hero p{font-size:18px;color:var(--soft);margin-top:12px;max-width:46ch;line-height:1.7}
+
+/* STATUS BADGES */
+.badge-status{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.badge-status.live{background:#dff3e7;color:#0b5a33}.badge-status.soon{background:#fdf4e3;color:#5b4a1e}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* BROWSER CHROME */
+.browser{background:#fff;border-radius:var(--radlg);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.1),0 4px 16px rgba(0,0,0,.06);overflow:hidden;position:relative;z-index:1}
+.browser-bar{background:#f0f2f5;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.browser-dots{display:flex;gap:5px}.browser-dot{width:11px;height:11px;border-radius:50%}
+.browser-dot:nth-child(1){background:#ff5f57}.browser-dot:nth-child(2){background:#febc2e}.browser-dot:nth-child(3){background:#28c840}
+.browser-url{flex:1;background:rgba(255,255,255,.8);border:1px solid #d8dce6;border-radius:5px;padding:4px 10px;font-size:11px;color:var(--muted);max-width:260px;margin:0 auto;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cap{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+
+/* INNER APP UI */
+.ui-app{font-size:12px;line-height:1.45}
+.ui-bar{display:flex;align-items:center;gap:14px;height:38px;padding:0 14px;background:#1d2736;color:#c3cbd8;overflow:hidden;white-space:nowrap}
+.ui-bar b{color:#fff;font-weight:600}.ui-bar span{font-size:12px;opacity:.8}.ui-bar i{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#5b7394;color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center;flex:none}
+.ui-toolbar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #eceef2}.ui-toolbar b{font-size:13px;margin-right:auto}
+.ui-btn-p{padding:4px 11px;background:var(--ac);color:#fff;border-radius:4px;font-size:12px;font-weight:600}
+.ui-table{width:100%;border-collapse:collapse}.ui-table th{text-align:left;font-weight:600;color:var(--muted);background:#f8f9fb;font-size:11px;text-transform:uppercase;letter-spacing:.03em}.ui-table th,.ui-table td{padding:9px 14px;border-bottom:1px solid #eceef2}.ui-table td:first-child{font-weight:500}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;background:#e8eefa;color:#0f4299;white-space:nowrap;font-size:11px;font-weight:600}
+.badge.g{background:#dff3e7;color:#0b5a33}.badge.o{background:#fef3ec;color:#c2410c}.badge.r{background:#fce6e5;color:#b4232a}
+.ui-foot{display:flex;justify-content:space-between;padding:8px 14px;color:var(--muted);font-size:11px;background:#fafbfc}
+
+/* STATS */
+.stats-band{background:var(--ac);padding:clamp(36px,4vw,52px) var(--w)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;text-align:center}
+.stat-item{color:#fff;padding:0 24px;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:rgba(255,255,255,.2)}
+.stat-num{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat-label{font-size:14px;opacity:.8;margin-top:4px}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feat-card{padding:28px;border:1px solid var(--line);border-radius:var(--radlg);background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.09);border-color:var(--ac-m)}
+.feat-icon{width:44px;height:44px;border-radius:10px;background:var(--ac-l);display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex:none}
+.feat-card h3{font-size:16px;margin-bottom:6px}
+.feat-card p{font-size:14px;color:var(--soft);line-height:1.6}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.how-grid::before{content:'';position:absolute;top:28px;left:calc(16.66% + 20px);right:calc(16.66% + 20px);height:1px;background:linear-gradient(90deg,var(--ac-m),var(--ac-m));z-index:0}
+.how-step{padding:0 24px;text-align:center;position:relative;z-index:1}
+.how-num{width:56px;height:56px;border-radius:50%;background:var(--ac-l);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;border:3px solid #fff;box-shadow:0 0 0 1px var(--ac-m)}
+.how-step h3{margin-bottom:8px}
+.how-step p{font-size:15px;color:var(--soft);line-height:1.6}
+
+/* USE CASES */
+.use-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 72px;align-items:start}
+.use-tags{display:flex;flex-wrap:wrap;gap:10px}
+.use-tag{padding:12px 20px;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.5;background:#fff;transition:border-color .15s,background .15s}
+.use-tag:hover{border-color:var(--ac-m);background:var(--ac-l)}
+
+/* ECOSYSTEM */
+.eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.eco-item{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--rad);font-size:14px;font-weight:600;transition:border-color .15s,background .15s;cursor:pointer}
+.eco-item:hover{border-color:var(--ac-m);background:var(--ac-l)}
+.eco-item a{color:inherit}
+
+/* CTA BAND */
+.cta-band{background:var(--ac);position:relative;overflow:hidden;padding:clamp(56px,7vw,88px) var(--w);text-align:center}
+.cta-band::before{content:'';position:absolute;top:-150px;left:-150px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.06)}
+.cta-band::after{content:'';position:absolute;bottom:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cta-band h2{color:#fff;position:relative}
+.cta-band p{color:rgba(255,255,255,.8);font-size:17px;margin:14px auto 32px;max-width:46ch;position:relative}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative}
+.cta-band .btn-w{background:#fff;color:var(--ac)}.cta-band .btn-w:hover{background:rgba(255,255,255,.92);transform:translateY(-1px)}
+.cta-band .btn-wo{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}.cta-band .btn-wo:hover{background:rgba(255,255,255,.1)}
+
+/* NOTIFY */
+.notify-form{display:inline-flex;gap:10px;max-width:440px;width:100%;position:relative}
+.notify-form input{flex:1;height:48px;padding:0 16px;border:0;border-radius:var(--rad);font:inherit;font-size:15px;color:var(--ink)}
+.notify-form .btn{flex:none;background:var(--ink);color:#fff}.notify-form .btn:hover{background:#1a1a1a}
+
+/* SECTION LABELS */
+.section-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+
+/* FOOTER */
+footer{background:var(--wash);border-top:1px solid var(--line);padding:40px var(--w) 28px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-links a{font-size:13px;color:var(--soft)}.foot-links a:hover{color:var(--ac)}
+.foot-copy{font-size:13px;color:var(--muted)}
+.wash{background:var(--wash)}
+
+/* UTILS */
+.text-soft{color:var(--soft)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+  .stat-item+.stat-item::before{display:none}
+  .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .how-grid::before{display:none}
+  .how-step{text-align:left;padding:0}
+  .how-num{margin:0 0 16px}
+  .use-wrap,.eco-wrap{grid-template-columns:minmax(0,1fr)}
+  .eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .feat-grid,.eco-grid{grid-template-columns:minmax(0,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  nav .nav-links a.hm{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo-wh" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M0 4a4 4 0 014-4h20a4 4 0 014 4v20a4 4 0 01-4 4H4a4 4 0 01-4-4z" fill="#1455c0"/><path d="M6 9l3.5 11L14 11l4.500 9L22 9" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></svg><b>WorkHub</b></a>
+  <div class="sep"></div>
+  <span class="app-nm">StaffHub</span>
+  <div class="nav-links">
+    <a href="#features" class="hm">Features</a>
+    <a href="#how-it-works" class="hm">How it works</a>
+    <a href="https://staffhub.codevirussec.in/login" class="hm">Sign in</a><a href="https://staffhub.codevirussec.in/signup" class="btn btn-p btn-sm">Sign up</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-label">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span class="badge-status live"><span class="dot"></span>Live</span>
+    </div>
+    <h1>Attendance, leave and payslips — handled</h1>
+    <p class="text-soft">StaffHub handles the daily HR work that eats up a manager's morning: who is in, who is on leave, whose payslip needs to go out. Browser-based, no app to install, works on every device.</p>
+    <div class="hero-cta">
+      <a href="https://staffhub.codevirussec.in/signup" class="btn btn-p">Sign up free</a>
+      <a href="https://staffhub.codevirussec.in/login" class="btn btn-o">Sign in</a>
+    </div>
+  </div>
+  <div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+        <div class="browser-url">staffhub.codevirussec.in</div>
+      </div>
+      <div class="ui-app"><div class="ui-bar"><b>StaffHub</b><span>Dashboard</span><span>Staff</span><span>Leave</span><span>Payroll</span><i>A</i></div>
+<div class="ui-toolbar"><b>Today's attendance</b><span class="ui-btn-p">Export</span></div>
+<table class="ui-table"><thead><tr><th>Name</th><th>Role</th><th class="n">Check in</th><th>Status</th></tr></thead><tbody>
+<tr><td>Priya Sharma</td><td>Designer</td><td class="n">9:12 AM</td><td><span class="badge g">Present</span></td></tr>
+<tr><td>Arjun Mehta</td><td>Developer</td><td class="n">9:30 AM</td><td><span class="badge g">Present</span></td></tr>
+<tr><td>Neha Gupta</td><td>Manager</td><td class="n">—</td><td><span class="badge o">On leave</span></td></tr>
+<tr><td>Rahul Verma</td><td>Support</td><td class="n">9:45 AM</td><td><span class="badge g">Present</span></td></tr>
+</tbody></table>
+<div class="ui-foot"><span>4 staff · 3 present, 1 on leave</span></div></div>
+    </div>
+    <p class="cap">Product preview — sample data shown.</p>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-num">5,000+</div><div class="stat-label">Employees tracked</div></div><div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Paperless HR</div></div><div class="stat-item"><div class="stat-num">1 click</div><div class="stat-label">Payslip generation</div></div><div class="stat-item"><div class="stat-num">30 min</div><div class="stat-label">Saved daily</div></div>
+  </div>
+</div>
+
+<section class="band w" id="features">
+  <div class="section-label">What StaffHub does</div>
+  <h2 style="margin-bottom:36px;max-width:22ch">Everything you need. Nothing you don't.</h2>
+  <ul class="feat-grid" style="list-style:none">
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 14l2 2 4-4"/></svg></div>
+      <h3>Attendance tracking</h3>
+      <p>Staff mark attendance from their phone or laptop. Managers see the full team's check-in status on one screen — no paper register.</p>
+    </li>
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+      <h3>Leave management</h3>
+      <p>Staff request leave and the manager approves or rejects with one click. Leave balances update automatically — no spreadsheet.</p>
+    </li>
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <h3>Salary slips</h3>
+      <p>Generate payslips with basic pay, allowances and deductions. Staff download their own slip directly from the app.</p>
+    </li>
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></div>
+      <h3>Employee profiles</h3>
+      <p>Name, role, department, joining date, emergency contact, ID documents. Everything HR needs about each person in one place.</p>
+    </li>
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+      <h3>Holiday calendar</h3>
+      <p>Mark public holidays and company offs. The leave calendar shows them alongside staff leave so there's never a clash.</p>
+    </li>
+    <li class="feat-card">
+      <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+      <h3>HR reports</h3>
+      <p>Attendance summary, leave balance, payroll total. Download spreadsheets for your accountant or for your own records.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="band w wash" id="how-it-works">
+  <div style="text-align:center;margin-bottom:48px">
+    <div class="section-label" style="justify-content:center;display:flex">How it works</div>
+    <h2>Up and running in minutes</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8"/></svg></div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-bottom:6px">Step 1</div>
+      <h3>Add your staff</h3>
+      <p>Enter each person's name, role and joining date. Send them an invite to log in.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 14l2 2 4-4"/></svg></div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-bottom:6px">Step 2</div>
+      <h3>Track daily attendance</h3>
+      <p>Staff mark themselves present. Managers see who is in and who is not at a glance.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a3266b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-bottom:6px">Step 3</div>
+      <h3>Run payroll</h3>
+      <p>Generate salary slips at month end. Each staff member downloads their own from the app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band w">
+  <div class="use-wrap">
+    <div>
+      <div class="section-label">Who it's for</div>
+      <h2 style="font-size:clamp(22px,2.5vw,30px)">Built for businesses like yours</h2>
+      <p class="text-soft" style="margin-top:12px;font-size:15px">WorkHub apps are built for the way Indian businesses actually work — fast to set up, affordable, and in Indian rupees.</p>
+    </div>
+    <ul class="use-tags" style="list-style:none;align-content:start">
+      <li class="use-tag">Small offices managing 5–50 staff</li>
+      <li class="use-tag">Shops and stores tracking daily attendance</li>
+      <li class="use-tag">Agencies generating monthly payslips</li>
+      <li class="use-tag">Businesses replacing paper attendance registers</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band w wash">
+  <div class="eco-wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px;align-items:start">
+    <div>
+      <div class="section-label">The WorkHub suite</div>
+      <h2 style="font-size:clamp(22px,2.5vw,30px)">Part of a connected suite</h2>
+      <p class="text-soft" style="margin-top:12px;font-size:15px">StaffHub works alongside the other WorkHub apps. Use one, use a few, or use them all — each has its own sign-in for now.</p>
+    </div>
+    <ul class="eco-grid" style="list-style:none">
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1455c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z"/></svg>
+        <a href="/leadhub/">LeadHub</a>
+      </li>
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14713f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+        <a href="/billhub/">BillHub</a>
+      </li>
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a7d6c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>
+        <a href="/formhub/">FormHub</a>
+      </li>
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg>
+        <a href="/taskhub/">TaskHub</a>
+      </li>
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1455c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>
+        <a href="/filehub/">FileHub</a>
+      </li>
+      <li class="eco-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a7d6c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500l8-4 8 4v9l-8 4-8-4zM4 7.500l8 4 8-4M12 11.500v9"/></svg>
+        <a href="/stockhub/">StockHub</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band" id="start">
+  <h2>Start using StaffHub today</h2>
+  <p>Create your account in a couple of minutes. No credit card needed to get started.</p>
+  <div class="cta-btns">
+    <a href="https://staffhub.codevirussec.in/signup" class="btn btn-w">Sign up free</a>
+    <a href="https://staffhub.codevirussec.in/login" class="btn btn-wo">Sign in</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <a class="logo-wh" href="/"><svg viewBox="0 0 28 28" style="width:22px;height:22px" aria-hidden="true"><path d="M0 4a4 4 0 014-4h20a4 4 0 014 4v20a4 4 0 01-4 4H4a4 4 0 01-4-4z" fill="#1455c0"/><path d="M6 9l3.5 11L14 11l4.500 9L22 9" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></svg><b>WorkHub</b></a>
+    <div class="foot-links">
+      <a href="/">Home</a><a href="/#apps">All apps</a><a href="/#security">Security</a><a href="/#faq">Help</a>
+    </div>
+    <span class="foot-copy">&copy; 2026 WorkHub. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
