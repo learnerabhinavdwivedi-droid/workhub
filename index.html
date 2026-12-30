@@ -60,8 +60,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-
 .pop-hd a{font-size:12px;color:var(--blue);font-weight:600}
 .pop-hd a:hover{text-decoration:underline}
 .pop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pop-app{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);transition:.14s;cursor:default}
-.pop-app:hover{border-color:#bdd0f0;box-shadow:0 2px 10px rgba(var(--blue-rgb),.08)}
+.pop-app{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);transition:.14s;text-decoration:none;color:inherit}
+.pop-app:hover{border-color:#bdd0f0;box-shadow:0 2px 10px rgba(var(--blue-rgb),.08);transform:translateY(-1px)}
 .pop-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
 .pop-nm{font-size:13px;font-weight:600;line-height:1.2}
 .pop-tp{font-size:11px;color:var(--muted);margin-top:1px}
@@ -667,11 +667,13 @@ Object.keys(featMap).forEach(function(id){
   if(el){var a=apps[featMap[id]];el.innerHTML=ico(a.icon,a.color,14)}
 });
 
-// Popular apps panel (first 6)
+// Popular apps panel (6 featured live apps)
 var popOrder=[0,4,1,7,9,2];
 document.getElementById('popGrid').innerHTML=popOrder.map(function(i){
   var a=apps[i];
-  return'<div class="pop-app"><div class="pop-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,15)+'</div><div><div class="pop-nm">'+a.name+'</div><div class="pop-tp">'+a.type+'</div></div></div>';
+  return'<a class="pop-app" href="'+a.url+'">'
+    +'<div class="pop-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,15)+'</div>'
+    +'<div><div class="pop-nm">'+a.name+'</div><div class="pop-tp">'+a.type+'</div></div></a>';
 }).join('');
 
 // All apps grouped
@@ -685,7 +687,9 @@ document.getElementById('appsGrid').innerHTML=cats.map(function(cat){
       ?'<a href="'+a.su+'" class="ar-btn p" target="_blank" rel="noopener">Sign up</a><a href="'+a.li+'" class="ar-btn" target="_blank" rel="noopener">Sign in</a>'
       :'<span class="ar-soon">Coming soon</span>';
     return'<div class="app-row">'
-      +'<div class="ar-name"><div class="ar-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,17)+'</div><div><div class="ar-nm">'+a.name+'</div><div class="ar-tp">'+a.type+'</div></div></div>'
+      +'<a class="ar-name" href="'+a.url+'" style="text-decoration:none;color:inherit">'
+      +'<div class="ar-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,17)+'</div>'
+      +'<div><div class="ar-nm" style="transition:.14s">'+a.name+'</div><div class="ar-tp">'+a.type+'</div></div></a>'
       +'<div class="ar-desc">'+a.desc+'</div>'
       +'<div class="ar-links">'+links+'</div></div>';
   }).join('');
@@ -707,7 +711,9 @@ document.getElementById('ctaList').innerHTML=apps.map(function(a){
     ?'<a href="'+a.su+'" class="ar-btn p" target="_blank" rel="noopener">Sign up</a><a href="'+a.li+'" class="ar-btn" target="_blank" rel="noopener">Sign in</a>'
     :'<span class="ar-soon">Coming soon</span>';
   return'<div class="cta-row">'
-    +'<div class="cr-name"><div class="cr-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,17)+'</div><div><div class="cr-nm">'+a.name+'</div><div class="cr-tp">'+a.type+'</div></div></div>'
+    +'<a class="cr-name" href="'+a.url+'" style="text-decoration:none;color:inherit">'
+    +'<div class="cr-ico" style="background:'+a.cl+'">'+ico(a.icon,a.color,17)+'</div>'
+    +'<div><div class="cr-nm">'+a.name+'</div><div class="cr-tp">'+a.type+'</div></div></a>'
     +'<div class="cr-desc">'+a.desc+'</div>'
     +'<div class="cr-actions">'+acts+'</div></div>';
 }).join('');
